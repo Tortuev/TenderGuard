@@ -126,12 +126,11 @@ The package is for **24 October 2026**. “Prepared” means an artifact exists 
 | 5. Technology comparison | [ML technology decisions](docs/technology-comparison/ml-technologies.md) | Alternatives and selection conditions prepared; joint stack review pending. |
 | 6. Requirements | [Functional requirements](docs/requirements/requirements.md) | Functional contribution prepared; detailed SEC/NFR artifact not published in this baseline. |
 | 7. Architecture | [Description, Mermaid diagrams and SVGs](docs/architecture/architecture.md) | Prepared; final alignment with SEC/NFR requirements pending. |
-| 8. UX / prototype | [Walkthrough](docs/ux/walkthrough.md), [HTML prototype](docs/ux/prototype/index.html) | Clickable synthetic workflow available; user-test evidence pending. |
+| 8. UX / prototype | [Walkthrough](docs/ux/walkthrough.md), [HTML prototype](docs/ux/TenderGuard.html) | Clickable synthetic workflow available; user-test evidence pending. |
 | 9. Verification and evaluation | [Protocol](docs/evaluation-plan/evaluation-plan.md), [annotation guide](docs/dataset/dataset-and-annotation.md) | Plans and synthetic diagnostics prepared; experiments pending implementation. |
 | 10. Management and risks | [Plan and tracker](docs/project-management/project-management.md) | Responsibilities, stages, risk and dependency records assembled; review/access/submission checks remain. |
-| 11. Supervisor feedback | [Feedback record](docs/supervisor-feedback/supervisor-feedback.md) | Supplied organizational guidance recorded; substantive deliverable review and resulting corrections still required. |
-
-The [TG-R05 assembly checklist](docs/predefence/checklist.md) maps each component to its tasks, evidence and remaining work. The [shared presentation](docs/predefence/presentation.md) provides the committee narrative and speaker allocation. The team has agreed on this summary; no rehearsal session or formal supervisor approval is inferred from that agreement.
+| 11. Supervisor feedback | [Feedback record](docs/supervisor-feedback/supervisor-feedback.md) | R1/R2 findings and response fields are recorded. |
+| Committee presentation | [Presentation PDF](docs/presentation/tenderguard_presentation.pdf), [archived speaker notes](docs/presentation/speaker-notes.md) | The PDF is the tagged deck. The notes are from the earlier TG-R05 draft. |
 
 The implemented database foundation includes two SQL migrations, version/evidence relationships, integrity constraints and automated migration/schema checks. It does not implement read isolation, authentication, parsing, retrieval or a production worker. The UX prototype simulates these flows with synthetic records and no backend or model calls. Its illustrative category, data-class labels and file limits need alignment with the final requirements.
 
@@ -156,7 +155,7 @@ docs/
   evaluation-plan/             Experiments, metrics and test conditions
   project-management/          Responsibilities, milestones, risks and dependencies
   supervisor-feedback/         Actual guidance, response decisions and open review
-  predefence/                  Submission checklist, shared deck and research module
+  presentation/                Committee deck and archived speaker notes
 ```
 
 Detailed deliverables stay in their component folders; this README introduces the project and links to the evidence. Private source documents, respondent contacts, credentials and confidential datasets belong in restricted storage.
