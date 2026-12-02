@@ -135,6 +135,28 @@ The [TG-R05 assembly checklist](docs/predefence/checklist.md) maps each componen
 
 The implemented database foundation includes two SQL migrations, version/evidence relationships, integrity constraints and automated migration/schema checks. It does not implement read isolation, authentication, parsing, retrieval or a production worker. The UX prototype simulates these flows with synthetic records and no backend or model calls. Its illustrative category, data-class labels and file limits need alignment with the final requirements.
 
+## Setup, run and test
+
+Install Docker with the Compose plugin and [uv](https://docs.astral.sh/uv/).
+The backend uses Python 3.13. From the repository root, start a disposable
+local PostgreSQL database and run the backend tests:
+
+```bash
+cp .env.example .env
+docker compose up -d db --wait
+export TEST_DATABASE_URL='postgresql://tenderguard_owner:local-test-password@127.0.0.1:55432/tenderguard'
+cd backend
+uv sync --locked
+uv run pytest
+```
+
+Run `cp` on a clean clone, or keep your existing `.env`. If you change the database
+settings in `.env`, update `TEST_DATABASE_URL` to match. Use a disposable local
+database. Without `TEST_DATABASE_URL`, the database tests are skipped.
+
+To stop the database, run `docker compose down` from the repository root. See the
+[database guide](docs/database/database.md) for migration commands.
+
 ## Repository organization
 
 ```text
