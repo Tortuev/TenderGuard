@@ -66,9 +66,9 @@ commitments require team/supervisor agreement; these stages define delivery orde
 
 Link each Notion task to its artifact and commit/PR. Direct commits still need
 independent review evidence; CI and merging do not establish human approval.
-The [assembly checklist](../predefence/checklist.md) records gaps, and the
-[supervisor record](../supervisor-feedback/supervisor-feedback.md) separates known
-guidance from substantive review still needed.
+The [README component map](../../README.md#first-predefence-materials-and-current-coverage)
+links the submission materials. The [supervisor record](../supervisor-feedback/supervisor-feedback.md)
+records the review findings and pending responses.
 
 Confirm team, supervisor and committee access. Create `pre-defense-1` at the accepted
 commit and retain that submitted tag unchanged. No tag or review approval is claimed
