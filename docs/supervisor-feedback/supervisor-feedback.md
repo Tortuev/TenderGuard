@@ -86,31 +86,33 @@ Severity: **B** = blocker for the 24 October tag; **M** = major, fix by 24 Octob
 
 Status columns updated in R2 (23 October 2026, commit `3489f5e`) and confirmed in the re-check on 24 October 2026: no item changed status. A *PR / commit* entry shows where the supervisor found a related change; the team must still confirm it in its response (SR2-01).
 
+Team update (3 December 2026). The response date records when each proposal was entered. The listed owners confirm their decisions during review. Links labelled as a baseline or evidence describe the starting point. The R2 status column records the supervisor's October assessment.
+
 | ID | Topic | Sev. | Owner | Team decision | PR / commit | Status after R2 |
 | --- | --- | --- | --- | --- | --- | --- |
-| SR1-01 | Continuous contribution and review evidence | B | All; Ramazan coordinates | Not recorded | — | Open |
-| SR1-02 | Task IDs, branch names, commit messages | M | All | Not recorded | — | Open |
-| SR1-03 | Git identities | m | Rassul | Not recorded | — | Open |
-| SR1-04 | Disclosure of AI assistance | M | All; Rassul integrates | Not recorded | — | Open |
-| SR1-05 | Proposal: measurable objectives, supervisor details | M | Rassul | Not recorded | `3489f5e` (title only) | Partly addressed |
-| SR1-06 | Interview provenance and relevance synthesis | B | Ramazan | Not recorded | — | Open |
-| SR1-07 | Literature: Kazakh, procurement and gateway sources | M | Daniyar (all contribute) | Not recorded | — | Open |
-| SR1-08 | Existing systems: local portal and status-quo alternative | M | Rassul | Not recorded | — | Open |
-| SR1-09 | Technology decisions outside ML | M | Ramazan | Not recorded | `9e42ec6` (partial) | Partly addressed |
-| SR1-10 | Security, privacy and non-functional requirements | B | Ramazan; Rassul integrates | Not recorded | `9e42ec6` | Substantially addressed |
-| SR1-11 | Requirement priorities, sources, verification method | M | Rassul | Not recorded | `9e42ec6` (NFR only) | Partly addressed |
-| SR1-12 | Diagram exports and traceability to tests | m | Rassul | Not recorded | — | Open |
-| SR1-13 | Prototype: outsider walkthroughs and alignment | M | Ramazan | Not recorded | PR #15 (`5c0a609`) | Partly addressed |
-| SR1-14 | Evaluation feasibility details | m | Daniyar | Not recorded | — | Open |
-| SR1-15 | Project management: Notion access, milestones, risks | M | Ramazan | Not recorded | — | Open |
-| SR1-16 | Submission note, tag, setup/run/test, `.env.example` | B | Rassul; Ramazan tags after R2 | Not recorded | — | Open |
-| SR1-17 | Presentation | M | All | Not recorded | `1fe5592` | Partly addressed |
-| SR1-18 | Legal and data-protection context | M | Ramazan; Daniyar for the provider terms | Not recorded | `9e42ec6` (D3) | Partly addressed |
-| SR1-19 | Every member explains every component | M | All | Not recorded | — | Live check |
-| SR2-01 | This record and the links to changes | B | Ramazan (all respond) | | | Open (new in R2) |
-| SR2-02 | New requirement tables do not render | M | Ramazan | | | Open (new in R2) |
-| SR2-03 | Broken links after deletions | M | Rassul | | | Open (new in R2) |
-| SR2-04 | Consistency between documents | M | Rassul; each author | | | Open (new in R2) |
+| SR1-01 | Continuous contribution and review evidence | B | All; Ramazan coordinates | Proposed accept · 3 December 2026 | [PR #18](https://github.com/Tortuev/TenderGuard/pull/18), [PR #16](https://github.com/Tortuev/TenderGuard/pull/16) | Open |
+| SR1-02 | Task IDs, branch names, commit messages | M | All | Proposed accept · 3 December 2026 | [PR #16](https://github.com/Tortuev/TenderGuard/pull/16), [PR #17](https://github.com/Tortuev/TenderGuard/pull/17), [PR #18](https://github.com/Tortuev/TenderGuard/pull/18) | Open |
+| SR1-03 | Git identities | m | Rassul | Proposed accept · 3 December 2026 | [3489f5e (identity evidence)](https://github.com/Tortuev/TenderGuard/commit/3489f5e) | Open |
+| SR1-04 | Disclosure of AI assistance | M | All; Rassul integrates | Proposed accept · 3 December 2026 | [PR #1](https://github.com/Tortuev/TenderGuard/pull/1), [PR #2](https://github.com/Tortuev/TenderGuard/pull/2) (baseline artifacts) | Open |
+| SR1-05 | Proposal: measurable objectives, supervisor details | M | Rassul | Proposed accept · 3 December 2026 | [3489f5e (title update)](https://github.com/Tortuev/TenderGuard/commit/3489f5e) | Partly addressed |
+| SR1-06 | Interview provenance and relevance synthesis | B | Ramazan | Proposed accept · 3 December 2026 | [PR #18](https://github.com/Tortuev/TenderGuard/pull/18), [c67de1e (interview baseline)](https://github.com/Tortuev/TenderGuard/commit/c67de1e) | Open |
+| SR1-07 | Literature: Kazakh, procurement and gateway sources | M | Daniyar (all contribute) | Proposed accept · 3 December 2026 | [1f334cc (literature baseline)](https://github.com/Tortuev/TenderGuard/commit/1f334cc) | Open |
+| SR1-08 | Existing systems: local portal and status-quo alternative | M | Rassul | Proposed accept · 3 December 2026 | [8181889 (comparison baseline)](https://github.com/Tortuev/TenderGuard/commit/8181889) | Open |
+| SR1-09 | Technology decisions outside ML | M | Ramazan | Proposed accept · 3 December 2026 | [9e42ec6 (classification design)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6) | Partly addressed |
+| SR1-10 | Security, privacy and non-functional requirements | B | Ramazan; Rassul integrates | Proposed accept · 3 December 2026 | [9e42ec6 (SEC/NFR specification)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6), [PR #19](https://github.com/Tortuev/TenderGuard/pull/19) (formatting and diagrams) | Substantially addressed |
+| SR1-11 | Requirement priorities, sources, verification method | M | Rassul | Proposed accept · 3 December 2026 | [9e42ec6 (NFR priorities)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6) | Partly addressed |
+| SR1-12 | Diagram exports and traceability to tests | m | Rassul | Proposed accept · 3 December 2026 | [bf7e596 (diagram baseline)](https://github.com/Tortuev/TenderGuard/commit/bf7e596) | Open |
+| SR1-13 | Prototype: outsider walkthroughs and alignment | M | Ramazan | Proposed accept · 3 December 2026 | [PR #15](https://github.com/Tortuev/TenderGuard/pull/15), [5c0a609 (prototype merge)](https://github.com/Tortuev/TenderGuard/commit/5c0a609) | Partly addressed |
+| SR1-14 | Evaluation feasibility details | m | Daniyar | Proposed accept · 3 December 2026 | [82f2613 (evaluation baseline)](https://github.com/Tortuev/TenderGuard/commit/82f2613) | Open |
+| SR1-15 | Project management: Notion access, milestones, risks | M | Ramazan | Proposed accept · 3 December 2026 | [608d167 (tracker link)](https://github.com/Tortuev/TenderGuard/commit/608d167) | Open |
+| SR1-16 | Submission note, tag, setup/run/test, `.env.example` | B | Rassul; Ramazan tags after R2 | Proposed accept with change · 3 December 2026 | [5a28c52 (tagged snapshot)](https://github.com/Tortuev/TenderGuard/commit/5a28c52), [PR #16](https://github.com/Tortuev/TenderGuard/pull/16), [PR #18](https://github.com/Tortuev/TenderGuard/pull/18) | Open |
+| SR1-17 | Presentation | M | All | Proposed accept · 3 December 2026 | [1fe5592 (replacement PDF)](https://github.com/Tortuev/TenderGuard/commit/1fe5592), [PR #17](https://github.com/Tortuev/TenderGuard/pull/17) | Partly addressed |
+| SR1-18 | Legal and data-protection context | M | Ramazan; Daniyar for the provider terms | Proposed accept · 3 December 2026 | [9e42ec6 (D3 and route registry)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6) | Partly addressed |
+| SR1-19 | Every member explains every component | M | All | Proposed accept · 3 December 2026 | [5a28c52 (live-check requirements)](https://github.com/Tortuev/TenderGuard/commit/5a28c52) | Live check |
+| SR2-01 | This record and the links to changes | B | Ramazan (all respond) | Proposed accept · 3 December 2026 | [5a28c52 (initial feedback record)](https://github.com/Tortuev/TenderGuard/commit/5a28c52) | Open (new in R2) |
+| SR2-02 | New requirement tables do not render | M | Ramazan | Proposed accept · 3 December 2026 | [9e42ec6 (original tables)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6), [PR #19](https://github.com/Tortuev/TenderGuard/pull/19) | Open (new in R2) |
+| SR2-03 | Broken links after deletions | M | Rassul | Proposed accept · 3 December 2026 | [PR #17](https://github.com/Tortuev/TenderGuard/pull/17) | Open (new in R2) |
+| SR2-04 | Consistency between documents | M | Rassul; each author | Proposed accept · 3 December 2026 | [9e42ec6 (requirements)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6), [5c0a609 (prototype)](https://github.com/Tortuev/TenderGuard/commit/5c0a609), [1fe5592 (deck)](https://github.com/Tortuev/TenderGuard/commit/1fe5592) | Open (new in R2) |
 
 ### 2.4 R1 comments
 
@@ -134,7 +136,7 @@ Status columns updated in R2 (23 October 2026, commit `3489f5e`) and confirmed i
 - Every PR merged after this review has an approval and at least one review comment.
 - The submission note contains the statement.
 
-*Team response:* Decision ☐ Accept ☐ Accept with change ☐ Disagree — reason: … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The main ruleset requires a pull request and one approval and blocks deletion and force-push. The retrospective records the October assembly dates. Tag protection, screenshot evidence and the direct-push rejection check are pending. · [PR #18](https://github.com/Tortuev/TenderGuard/pull/18), [PR #16](https://github.com/Tortuev/TenderGuard/pull/16) · 3 December 2026
 
 #### SR1-02 · Task IDs and commit messages · M · Owner: all
 
@@ -150,7 +152,7 @@ Status columns updated in R2 (23 October 2026, commit `3489f5e`) and confirmed i
 
 **Done when.** Each member can show such a trace in under two minutes on 23 October.
 
-*Team response:* Decision ☐ ☐ ☐ — … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The post-tag documentation changes use a task ID in the branch, commit and PR title. Each member still prepares the full tracker-to-merge trace for the live check. · [PR #16](https://github.com/Tortuev/TenderGuard/pull/16), [PR #17](https://github.com/Tortuev/TenderGuard/pull/17), [PR #18](https://github.com/Tortuev/TenderGuard/pull/18) · 3 December 2026
 
 #### SR1-03 · Git identities · m · Owner: Rassul
 
@@ -158,7 +160,7 @@ Status columns updated in R2 (23 October 2026, commit `3489f5e`) and confirmed i
 
 **Required change.** Set one `user.name` (your real name) on every machine you use. Keep the account mapping in the [project-management](../project-management/project-management.md) document.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. Rassul should confirm consistent Git author naming on each contributing machine. The linked commit documents the prior identity. · [3489f5e (identity evidence)](https://github.com/Tortuev/TenderGuard/commit/3489f5e) · 3 December 2026
 
 #### SR1-04 · Disclosure of AI assistance · M · Owner: all (Rassul integrates)
 
@@ -172,7 +174,7 @@ Status columns updated in R2 (23 October 2026, commit `3489f5e`) and confirmed i
 
 **Done when.** The file exists and each member confirms their part in the PR.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. Each contributor should record the tools and artifacts involved and what they verified or edited. Literature authors should confirm which papers they read. Those contributor statements are pending. · [PR #1](https://github.com/Tortuev/TenderGuard/pull/1), [PR #2](https://github.com/Tortuev/TenderGuard/pull/2) (baseline artifacts) · 3 December 2026
 
 #### SR1-05 · Proposal · M · Owner: Rassul
 
@@ -187,7 +189,7 @@ Status columns updated in R2 (23 October 2026, commit `3489f5e`) and confirmed i
 
 **Done when.** Each objective has a target and a date, and D-02 is applied.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The approved Kazakh title is recorded. Apply D-02, add a measurable target and date for O1–O8, and document the three-person scope. · [3489f5e (title update)](https://github.com/Tortuev/TenderGuard/commit/3489f5e) · 3 December 2026
 
 #### SR1-06 · Relevance evidence · B · Owner: Ramazan
 
@@ -215,7 +217,7 @@ Status columns updated in R2 (23 October 2026, commit `3489f5e`) and confirmed i
 
 **Done when.** Each interview has its metadata block, the findings table exists and the recommendations file is reconciled.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The submission note flags the interview evidence as unverified. Confirm metadata and consent privately, reconcile the recommendations, and remove unsupported material. Link verified findings and assumptions to FR/SEC IDs. · [PR #18](https://github.com/Tortuev/TenderGuard/pull/18), [c67de1e (interview baseline)](https://github.com/Tortuev/TenderGuard/commit/c67de1e) · 3 December 2026
 
 #### SR1-07 · Literature review · M · Owner: Daniyar (all contribute)
 
@@ -238,7 +240,7 @@ Status columns updated in R2 (23 October 2026, commit `3489f5e`) and confirmed i
 
 **Done when.** At least three of the listed sources are discussed in the review and the summary table is fixed.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. Add verified sources for Kazakh retrieval, procurement and privacy gateways, restore the L15–L18 titles, and list normative sources separately with retrieval dates. · [1f334cc (literature baseline)](https://github.com/Tortuev/TenderGuard/commit/1f334cc) · 3 December 2026
 
 #### SR1-08 · Existing systems · M · Owner: Rassul
 
@@ -256,7 +258,7 @@ Kontur's announced AI functions start on 23 October, which is after your checks.
 
 **Done when.** The matrix includes both comparators (or a written justification) and the Kontur cells are updated.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. Add the Kazakhstan procurement portal and a general-purpose file-upload assistant to the comparison, and date the Kontur recheck. · [8181889 (comparison baseline)](https://github.com/Tortuev/TenderGuard/commit/8181889) · 3 December 2026
 
 #### SR1-09 · Technology decisions · M · Owner: Ramazan
 
@@ -271,7 +273,7 @@ Kontur's announced AI functions start on 23 October, which is after your checks.
 
 **Done when.** Both ADRs are merged.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The current specification describes classification. Record the alternatives and SEC/NFR criteria for sensitive-data detection and authentication in two separate ADRs. · [9e42ec6 (classification design)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6) · 3 December 2026
 
 #### SR1-10 · Security, privacy and non-functional requirements · B · Owner: Ramazan (Rassul integrates)
 
@@ -290,7 +292,7 @@ Kontur's announced AI functions start on 23 October, which is after your checks.
 
 **Done when.** The Must SEC/NFR items are merged into the specification and appear in the architecture traceability matrix (SR1-12).
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The specification now includes planned SEC and NFR controls. Add requirement sources, a verifiable cost ceiling and accessibility targets, and link the criteria to architecture and tests. · [9e42ec6 (SEC/NFR specification)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6), [PR #19](https://github.com/Tortuev/TenderGuard/pull/19) (formatting and diagrams) · 3 December 2026
 
 #### SR1-11 · Requirement priorities and sources · M · Owner: Rassul
 
@@ -305,7 +307,7 @@ Kontur's announced AI functions start on 23 October, which is after your checks.
 
 **Done when.** Every Must has an acceptance criterion, a verification method and a source.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The NFR table already uses Must and Should. Define the minimum end-to-end scope and document a source and verification method for each requirement. · [9e42ec6 (NFR priorities)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6) · 3 December 2026
 
 #### SR1-12 · Diagrams and traceability · m · Owner: Rassul
 
@@ -319,7 +321,7 @@ Kontur's announced AI functions start on 23 October, which is after your checks.
 
 **Done when.** The PDF/EPS exports exist and the matrix includes SEC/NFR IDs and test IDs.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The architecture has six Mermaid views and SVG exports. Supply PDF or EPS and complete the SEC/NFR trace to concrete acceptance test IDs. · [bf7e596 (diagram baseline)](https://github.com/Tortuev/TenderGuard/commit/bf7e596) · 3 December 2026
 
 #### SR1-13 · UX prototype · M · Owner: Ramazan
 
@@ -340,7 +342,7 @@ No person outside the team has tried the prototype yet, and the committee has to
 
 **Done when.** Two walkthrough records exist and the prototype link is in the README.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The updated standalone prototype is available. Run the two external walkthroughs, record observations, resolve the remaining alignment issues and publish the prototype on GitHub Pages. · [PR #15](https://github.com/Tortuev/TenderGuard/pull/15), [5c0a609 (prototype merge)](https://github.com/Tortuev/TenderGuard/commit/5c0a609) · 3 December 2026
 
 #### SR1-14 · Evaluation plan · m · Owner: Daniyar
 
@@ -352,7 +354,7 @@ The plan is rigorous; these points improve its defensibility.
 - **(d) Cost estimate.** Add a cost-estimate table for the 144+ B1/B2 calls under the proposed $10 pilot cap.
 - **(e) Coverage tooling.** Configure `pytest-cov` now, so the coverage trend toward the ≥ 95 % target is visible from the first application code.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. Record the pilot's Kazakh availability and family dependence, expected interval width, load assumptions and estimated costs. Add coverage to CI. · [82f2613 (evaluation baseline)](https://github.com/Tortuev/TenderGuard/commit/82f2613) · 3 December 2026
 
 #### SR1-15 · Project management · M · Owner: Ramazan
 
@@ -366,7 +368,7 @@ The plan is rigorous; these points improve its defensibility.
 
 **Done when.** Access is confirmed, the milestone dates are added and the risk is in the register.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. Confirm read-only access to the official task board without signing in, complete the task fields, and record provisional milestones and the process-evidence risk. · [608d167 (tracker link)](https://github.com/Tortuev/TenderGuard/commit/608d167) · 3 December 2026
 
 #### SR1-16 · Submission basics · B · Owner: Rassul (Ramazan tags after R2)
 
@@ -384,7 +386,7 @@ The plan is rigorous; these points improve its defensibility.
 
 **Done when.** Another member follows the README on a clean clone and the tests pass; the note exists; the tag points to the commit accepted in R2.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept with change**. The setup and retrospective were added after the original lightweight tag. The clean-clone run recorded 59 passing tests. Keep the published tag at its original commit and record the pending acceptance in the feedback process. · [5a28c52 (tagged snapshot)](https://github.com/Tortuev/TenderGuard/commit/5a28c52), [PR #16](https://github.com/Tortuev/TenderGuard/pull/16), [PR #18](https://github.com/Tortuev/TenderGuard/pull/18) · 3 December 2026
 
 #### SR1-17 · Presentation · M · Owner: all
 
@@ -399,7 +401,7 @@ The plan is rigorous; these points improve its defensibility.
 
 **Done when.** The revised deck is merged and the rehearsal duration is recorded.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The replacement PDF and earlier speaker notes are available. Revise the deck against the remaining R2 findings and record the duration of a timed rehearsal. · [1fe5592 (replacement PDF)](https://github.com/Tortuev/TenderGuard/commit/1fe5592), [PR #17](https://github.com/Tortuev/TenderGuard/pull/17) · 3 December 2026
 
 #### SR1-18 · Legal and data-protection context · M · Owner: Ramazan (Daniyar for the provider terms)
 
@@ -414,7 +416,7 @@ The plan is rigorous; these points improve its defensibility.
 
 **Done when.** The proposal names the law and the SEC requirements contain the assumption.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. Decision D3 and the provider route registry record the open legal and provider questions. Add Law No. 106-VIII, dated normative sources and an explicit permitted-data assumption for hosted processing. · [9e42ec6 (D3 and route registry)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6) · 3 December 2026
 
 #### SR1-19 · Every member explains every component · M · Owner: all
 
@@ -427,7 +429,7 @@ The plan is rigorous; these points improve its defensibility.
 
 **Done when.** Each member answers both questions in R2.
 
-*Team response:* … · Date: …
+*Team response:* Proposed **Accept**. Each member prepares to explain components outside their area. Record the live questions and outcomes once the supervisor confirms them. · [5a28c52 (live-check requirements)](https://github.com/Tortuev/TenderGuard/commit/5a28c52) · 3 December 2026
 
 ## 3. Supervisor review R2 — 23 October 2026
 
@@ -514,7 +516,7 @@ Results: **Open** — not addressed; **Partly addressed**; **Substantially addre
 
 **Done when.** The record is on `main` through a reviewed PR and every SR1 row has a response.
 
-*Team response:* Decision ☐ Accept ☐ Accept with change ☐ Disagree — reason: … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The initial feedback record entered main by direct push. This PR records the dated response proposals and supporting links for owner review. Historical direct changes retain their commit references, and retroactive reviewer comments still require the reviewers. · [5a28c52 (initial feedback record)](https://github.com/Tortuev/TenderGuard/commit/5a28c52) · 3 December 2026
 
 #### SR2-02 · The new requirement tables do not render · M · Owner: Ramazan
 
@@ -527,7 +529,7 @@ Results: **Open** — not addressed; **Partly addressed**; **Substantially addre
 
 **Done when.** All 18 tables render on GitHub, the diagrams have editable sources in the repository, and the `docs/privacy/` reference resolves.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The table repair PR fixes the malformed rows, replaces both hosted diagram images with Mermaid and removes the obsolete privacy directory reference. GitHub's renderer recognizes all 22 tables in the specification. · [9e42ec6 (original tables)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6), [PR #19](https://github.com/Tortuev/TenderGuard/pull/19) · 3 December 2026
 
 #### SR2-03 · Deleted files left broken links · M · Owner: Rassul
 
@@ -540,7 +542,7 @@ Results: **Open** — not addressed; **Partly addressed**; **Substantially addre
 
 **Done when.** A link check over the repository finds no broken relative links.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. The merged change repairs the relative links, restores the component map in the README and preserves the earlier speaker notes as an archive. · [PR #17](https://github.com/Tortuev/TenderGuard/pull/17) · 3 December 2026
 
 #### SR2-04 · Consistency between documents · M · Owner: Rassul (integration), each author for their part
 
@@ -558,7 +560,7 @@ Results: **Open** — not addressed; **Partly addressed**; **Substantially addre
 
 **Done when.** The requirements, deck and prototype use the same numbers and terms, and the migration is in the plan.
 
-*Team response:* … · PR: … · Date: …
+*Team response:* Proposed **Accept**. Align data classes C0–C3, processing policies, roles, upload limits and gateway naming across the artifacts. Record the data_class migration as a prerequisite for SEC-04. · [9e42ec6 (requirements)](https://github.com/Tortuev/TenderGuard/commit/9e42ec6), [5c0a609 (prototype)](https://github.com/Tortuev/TenderGuard/commit/5c0a609), [1fe5592 (deck)](https://github.com/Tortuev/TenderGuard/commit/1fe5592) · 3 December 2026
 
 ### 3.4 Supervisor decisions on the team's open decisions (D1–D5 in requirements.md)
 
