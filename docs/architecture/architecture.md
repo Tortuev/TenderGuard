@@ -14,6 +14,10 @@ A completed design is not evidence that their runtime controls already work.
 
 ## Package contents
 
+The Foundation decisions for [data classification](decisions/0001-data-classification.md)
+and [authentication and sessions](decisions/0002-authentication-and-sessions.md)
+are recorded separately for review.
+
 The six diagrams are editable Mermaid code blocks in this document and render
 directly in its GitHub preview. This is their single source of truth. Vector
 exports remain available for the report and predefence submission.
