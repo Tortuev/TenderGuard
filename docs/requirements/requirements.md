@@ -334,6 +334,8 @@ File limits, call budgets, concurrency, recovery targets and latency thresholds 
 | NFR-07 | Should | A stated number of concurrent jobs per organization is handled without cross-organization effects | Number and threshold to agree; no result mixing observed | Concurrency test | Rassul |
 | NFR-08 | Must | Cost and resource accounting: every run records provider calls, retries, tokens and elapsed time so that B1 and B2 are compared under a declared resource ceiling (supports FR-16) | Run records contain the fields; failed and blocked attempts remain in the record | Record inspection | Daniyar |
 | NFR-09 | Must | Users can see why a run is blocked, failed or unknown and what to do next, and can see which processing policy applies | Participants in the TG-T04 prototype test can state the reason for each outcome in their own words; thresholds are agreed before the test and results report the sample size | UX test; UI review | Ramazan with Daniyar |
+| NFR-10 | Must | The Inference Gateway enforces a configurable cumulative paid inference ceiling from USD 0 to USD 50 for the project budget. Each dispatch reserves a conservative upper bound on its cost, including retries, repairs and evaluation calls. Count committed usage and in-flight reservations together. | With a mock provider, a call that fits in the remaining budget is sent, a call that would exceed it makes zero provider requests, and a zero limit allows zero paid requests. When simultaneous requests compete for the same remaining budget, total committed and reserved cost stays within the limit. A blocked run reports a visible budget-limit reason. | Gateway integration tests with fixed prices, a mock provider and concurrent requests | Ramazan with Rassul |
+| NFR-11 | Must | The core screens support keyboard operation and assistive technology. Scope includes sign-in, organization selection, upload, processing status, report review and citation inspection. Apply the relevant [WCAG 2.2 AA criteria](https://www.w3.org/TR/WCAG22/). | A tester walks the core flow using only a keyboard, can see and follow focus, and can exit each control. Inputs have accessible names, errors identify the affected fields, and status changes are announced. Text contrast meets AA and signals such as met, unmet and unknown have text labels. | Manual keyboard and screen-reader checks, plus automated accessibility and contrast checks on the listed screens | Ramazan with Daniyar |
 
 ## Retention and deletion versus historical reports and citations
 
@@ -426,6 +428,8 @@ SEC and NFR traceability. Architecture references for these items are to be conf
 | NFR-04 | FR-04 | Document service; ingestion | Rassul with Daniyar |
 | NFR-06, NFR-08 | FR-16 | Evaluation harness; Job runner | Daniyar |
 | NFR-09 | FR-09, FR-13 | Shared interface | Ramazan with Rassul |
+| NFR-10 | FR-13, FR-16 | Inference Gateway and run accounting | Ramazan with Rassul |
+| NFR-11 | FR-01, FR-04, FR-05, FR-09, FR-11, FR-13 | Shared interface and accessible status feedback | Ramazan with Daniyar |
 
 
 ## Verification and review
