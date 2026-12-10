@@ -41,4 +41,41 @@ jobs:
           uv run ruff check .
           uv run ruff format --check .
       - name: Migration and schema integration tests
-        run: uv run pytest
+        run: uv run pytest --cov=app --cov-report=term-missing
+      - name: Audit locked Python dependencies
+        run: |
+          uv export --locked --no-emit-project --format requirements.txt \
+            --output-file "$RUNNER_TEMP/tenderguard-locked.txt"
+          uv run --locked pip-audit --strict --disable-pip --require-hashes \
+            --cache-dir "$RUNNER_TEMP/pip-audit-cache" \
+            --requirement "$RUNNER_TEMP/tenderguard-locked.txt"
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    env:
+      GITLEAKS_IMAGE: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+      - name: Scan Git history for secrets
+        run: |
+          docker run --rm --volume "$GITHUB_WORKSPACE:/repo:ro" \
+            --env GIT_CONFIG_COUNT=1 --env GIT_CONFIG_KEY_0=safe.directory \
+            --env GIT_CONFIG_VALUE_0=/repo "$GITLEAKS_IMAGE" \
+            git --no-banner --redact=100 /repo
+      - name: Verify detection with a synthetic fixture
+        shell: bash
+        run: |
+          fixture_dir="$(mktemp -d)"
+          trap 'rm -rf "$fixture_dir"' EXIT
+          synthetic_value="$(printf '%s' 'TenderGuard synthetic gitleaks CI fixture' | sha256sum | cut -c1-36)"
+          printf '%s%s\n' 'fixture=ghp_' "$synthetic_value" > "$fixture_dir/canary.txt"
+
+          status=0
+          docker run --rm --volume "$fixture_dir:/scan:ro" "$GITLEAKS_IMAGE" \
+            dir --no-banner --redact=100 --exit-code 17 /scan || status=$?
+          if [[ "$status" -ne 17 ]]; then
+            echo "::error::Expected gitleaks to report a finding for the synthetic fixture (exit 17), got exit $status."
+            exit 1
+          fi
