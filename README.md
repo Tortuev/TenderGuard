@@ -132,7 +132,7 @@ The package is for **24 October 2026**. “Prepared” means an artifact exists 
 | 11. Supervisor feedback | [Feedback record](docs/supervisor-feedback/supervisor-feedback.md) | R1/R2 findings and response fields are recorded. |
 | Committee presentation | [Presentation PDF](docs/presentation/tenderguard_presentation.pdf), [archived speaker notes](docs/presentation/speaker-notes.md) | The PDF is the tagged deck. The notes are from the earlier TG-R05 draft. |
 
-The implemented database foundation includes two SQL migrations, version/evidence relationships, integrity constraints and automated migration/schema checks. It does not implement read isolation, authentication, parsing, retrieval or a production worker. The UX prototype simulates these flows with synthetic records and no backend or model calls. Its illustrative category, data-class labels and file limits need alignment with the final requirements.
+The database foundation includes version and evidence relationships, integrity constraints, and PostgreSQL row-level security for a non-owner runtime role. Integration tests verify row isolation on synthetic organizations. Authentication, parsing, retrieval and the production worker are planned. The UX prototype simulates these flows with synthetic records. Its illustrative category, data-class labels and file limits need alignment with the final requirements.
 
 ## Setup, run and test
 
@@ -186,4 +186,4 @@ Detailed deliverables stay in their component folders; this README introduces th
 
 For submission, ensure the detailed privacy/NFR contribution and permitted relevance evidence are included in the repository, resolve the documented UX differences, and confirm access to all materials. Keep any actual review and rehearsal evidence linked to the package. Identify the accepted submission with the required `pre-defense-1` tag; no submitted tag should later be moved. Obtaining new supervisor comments is outside the current assembly request.
 
-After predefence, implement authentication and read isolation, upload/ingestion, sealed inputs and durable jobs, then retrieval and B1 before the staged workflow. Measure feasibility on development data, freeze the configuration and run held-out evaluation. Optional local generation or adaptation follows a permitted dataset, resource check and error analysis.
+After predefence, connect authentication and membership checks to PostgreSQL row-level security, then implement upload/ingestion, sealed inputs, durable jobs, retrieval and B1 before the staged workflow. Measure feasibility on development data, freeze the configuration and run held-out evaluation. Optional local generation or adaptation follows a permitted dataset, resource check and error analysis.
