@@ -68,6 +68,8 @@ def test_clean_setup_and_repeat_apply(connection):
         "requirements",
         "findings",
         "processing_jobs",
+        "auth_login_attempts",
+        "auth_sessions",
     }
 
 
