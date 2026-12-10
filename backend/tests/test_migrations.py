@@ -133,8 +133,11 @@ def test_concurrent_runners_apply_each_migration_once(connection):
 
     with ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(lambda _: run(), range(2)))
-    assert sorted(map(len, results)) == [0, len(load_migrations())]
-    assert connection.execute("SELECT count(*) FROM schema_migrations").fetchone()[0] == 2
+    expected_count = len(load_migrations())
+    assert sorted(map(len, results)) == [0, expected_count]
+    assert connection.execute("SELECT count(*) FROM schema_migrations").fetchone() == (
+        expected_count,
+    )
 
 
 @pytest.mark.database

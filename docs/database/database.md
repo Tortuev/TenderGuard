@@ -115,14 +115,55 @@ The CLI requires an environment variable, not a command-line password. Errors re
 SQLSTATE without printing DSNs, credentials or row contents. Keep credentials in the
 ignored local `.env` or a secret store, and never commit a database dump.
 
-## Security boundary and remaining dependencies
+## Organization row-level security (TG-T07)
 
-Composite foreign keys prevent incorrect cross-organization **links**. They do not
-restrict `SELECT` access. This schema has no row-level security, API authentication,
-runtime role or request authorization yet. The Compose user is a development/migration
-owner; it must not become the API's runtime identity. TG-T06 and TG-T07 must provide
-authentication, non-owner runtime grants, RLS policies and read-isolation tests before
-real confidential data is accepted.
+Migration `0003` enables and forces row-level security (RLS) on all organization
+tables. Policies scope `organizations` by `id` and the other tenant tables by
+`organization_id`. The `USING` condition filters reads and existing rows targeted by
+updates or deletes. The `WITH CHECK` condition rejects inserts and updates with a
+different organization ID. Missing context yields zero visible rows and rejects
+inserts. Composite foreign keys continue to enforce same-organization references.
+
+Run migrations as the schema and table owner. The first run of `0003` creates the
+cluster-wide `tenderguard_runtime` group if the migration owner can create roles.
+Otherwise a database administrator can create it before the migration:
+
+```sql
+CREATE ROLE tenderguard_runtime NOLOGIN NOINHERIT;
+```
+
+Provision a dedicated application login with credentials supplied through the secret
+store. The login needs no ownership, elevated role attributes, or other role memberships.
+The database administrator can grant the runtime privileges with:
+
+```sql
+CREATE ROLE tenderguard_app LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
+GRANT tenderguard_runtime TO tenderguard_app WITH INHERIT TRUE;
+```
+
+Configure authentication for the login using your PostgreSQL deployment's mechanism.
+The group grants schema usage and table-specific permissions. Organizations and
+memberships are read-only to this role, and immutable snapshots can be read or appended.
+Use a separate authorized path to provision identities, organizations, and memberships.
+Keep the Compose owner and migration credentials separate from the application login.
+
+On an idle autocommit runtime connection, use `organization_transaction` from
+`app.db.tenancy` for the entire unit of work:
+
+```python
+with organization_transaction(conn, authorized_organization_id) as transaction:
+    tenders = transaction.execute("SELECT id, title FROM tenders").fetchall()
+```
+
+The UUID must come from a server-side authorization decision (TG-T06). PostgreSQL
+accepts this custom setting from the connected application login, so the login and
+SQL execution must stay under the server's control. The setting applies only inside
+the transaction and clears on commit or rollback before the connection can be reused.
+`backend/tests/test_tenancy.py` exercises this boundary using a dedicated login and two
+synthetic organizations. TG-T06 and the organization-scoped API must verify the caller
+and active membership before accepting confidential data.
+
+## Remaining dependencies
 
 Immutable rows preserve existing records, but related collections can still receive
 new rows. In particular, a run's input manifest and a profile version's evidence set
