@@ -1,12 +1,14 @@
 """Integration fixtures: every test owns a fresh schema in a disposable database."""
 
 import os
+from contextlib import ExitStack
 from types import SimpleNamespace
 from uuid import uuid4
 
 import psycopg
 import pytest
 from psycopg import sql
+from psycopg.conninfo import make_conninfo
 from psycopg.types.json import Jsonb
 
 from app.db.migrate import migrate
@@ -44,6 +46,33 @@ def connection():
 def db(connection):
     migrate(connection)
     return connection
+
+
+@pytest.fixture
+def database_login(db):
+    schema = db.execute("SELECT current_schema()").fetchone()[0]
+
+    with ExitStack() as cleanup:
+
+        def provision(group):
+            login = "tg_test_login_" + uuid4().hex
+            password = uuid4().hex
+            role = sql.Identifier(login)
+            db.execute(
+                sql.SQL("CREATE ROLE {} LOGIN PASSWORD {}").format(role, sql.Literal(password))
+            )
+            cleanup.callback(db.execute, sql.SQL("DROP ROLE {}").format(role))
+            db.execute(
+                sql.SQL("GRANT {} TO {} WITH INHERIT TRUE").format(sql.Identifier(group), role)
+            )
+            return make_conninfo(
+                os.environ["TEST_DATABASE_URL"],
+                user=login,
+                password=password,
+                options=f"-csearch_path={schema}",
+            )
+
+        yield provision
 
 
 @pytest.fixture

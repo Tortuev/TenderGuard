@@ -3,7 +3,13 @@ name = "tenderguard-backend"
 version = "0.1.0"
 description = "TenderGuard PostgreSQL foundation (TG-R06)"
 requires-python = ">=3.13"
-dependencies = ["psycopg[binary]>=3.2,<4"]
+dependencies = [
+    "fastapi>=0.116,<1",
+    "httpx>=0.28,<1",
+    "psycopg[binary]>=3.2,<4",
+    "pyjwt[crypto]>=2.10,<3",
+    "uvicorn>=0.35,<1",
+]
 
 [dependency-groups]
 dev = [

@@ -58,9 +58,10 @@ choice. `schema_migrations` is an infrastructure table and is omitted from the d
 
 ## Data contracts
 
-- **Identity:** `users.external_subject` is the future authentication provider's stable
-  subject. Users join organizations through `memberships`; roles are `owner`, `member`
-  and `viewer`. Authentication must validate active membership and role permissions.
+- **Identity:** `users.external_subject` stores the key derived from the configured OIDC
+  issuer and stable subject. Users join organizations through `memberships` with roles
+  `owner`, `member`, and `viewer`. `auth_sessions` and `auth_login_attempts` hold opaque
+  session digests and expiring sign-in state. See the [authentication setup guide](../architecture/authentication.md).
 - **Documents:** `documents` holds the logical title; `document_versions` records the
   immutable file metadata, content hash, privacy classification and object reference.
   Uploading a revision inserts a new version. File bytes are not stored in PostgreSQL.
@@ -122,7 +123,9 @@ tables. Policies scope `organizations` by `id` and the other tenant tables by
 `organization_id`. The `USING` condition filters reads and existing rows targeted by
 updates or deletes. The `WITH CHECK` condition rejects inserts and updates with a
 different organization ID. Missing context yields zero visible rows and rejects
-inserts. Composite foreign keys continue to enforce same-organization references.
+inserts for the runtime role. Composite foreign keys continue to enforce
+same-organization references. Migration `0004` adds a separate identity role for
+reading organization names and current memberships before tenant selection.
 
 Run migrations as the schema and table owner. The first run of `0003` creates the
 cluster-wide `tenderguard_runtime` group if the migration owner can create roles.
@@ -160,8 +163,8 @@ accepts this custom setting from the connected application login, so the login a
 SQL execution must stay under the server's control. The setting applies only inside
 the transaction and clears on commit or rollback before the connection can be reused.
 `backend/tests/test_tenancy.py` exercises this boundary using a dedicated login and two
-synthetic organizations. TG-T06 and the organization-scoped API must verify the caller
-and active membership before accepting confidential data.
+synthetic organizations. TG-T06 checks the caller's opaque session and active membership
+before starting the runtime transaction for each scoped endpoint.
 
 ## Remaining dependencies
 

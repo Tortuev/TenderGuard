@@ -1,6 +1,3 @@
-import os
-from uuid import uuid4
-
 import psycopg
 import pytest
 from conftest import insert
@@ -14,25 +11,9 @@ pytestmark = pytest.mark.database
 
 
 @pytest.fixture
-def runtime(db):
-    schema = db.execute("SELECT current_schema()").fetchone()[0]
-    login = "tg_runtime_test_" + uuid4().hex
-    password = uuid4().hex
-    role = sql.Identifier(login)
-    db.execute(sql.SQL("CREATE ROLE {} LOGIN PASSWORD {}").format(role, sql.Literal(password)))
-    try:
-        db.execute(sql.SQL("GRANT tenderguard_runtime TO {} WITH INHERIT TRUE").format(role))
-        with psycopg.connect(
-            os.environ["TEST_DATABASE_URL"],
-            user=login,
-            password=password,
-            autocommit=True,
-            connect_timeout=5,
-        ) as conn:
-            conn.execute(sql.SQL("SET search_path TO {}").format(sql.Identifier(schema)))
-            yield conn
-    finally:
-        db.execute(sql.SQL("DROP ROLE {}").format(role))
+def runtime(database_login):
+    with psycopg.connect(database_login("tenderguard_runtime"), autocommit=True) as conn:
+        yield conn
 
 
 @pytest.fixture
@@ -90,6 +71,8 @@ def test_runtime_role_has_no_elevated_privileges(db, runtime):
     for statement in (
         "SELECT * FROM users",
         "SELECT * FROM schema_migrations",
+        "SELECT * FROM auth_sessions",
+        "SELECT * FROM auth_login_attempts",
         "CREATE TABLE unexpected_table (id uuid)",
         "TRUNCATE tenders",
         "ALTER TABLE tenders DISABLE ROW LEVEL SECURITY",
@@ -166,7 +149,7 @@ def test_migration_protects_existing_rows(connection, tmp_path):
         (tmp_path / migration.filename).write_text(migration.sql, encoding="utf-8")
     migrate(connection, tmp_path)
     organization = insert(connection, "organizations", name="Existing organization")
-    assert migrate(connection) == ["0003_organization_rls.sql"]
+    assert migrate(connection) == [migration.filename for migration in load_migrations()[2:]]
     try:
         connection.execute("SET ROLE tenderguard_runtime")
         assert connection.execute("SELECT id FROM organizations").fetchall() == []
