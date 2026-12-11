@@ -97,7 +97,7 @@ def tenant_factory(db):
             size_bytes=100,
             sha256="a" * 64,
             storage_key=f"{organization}/{uuid4()}.pdf",
-            data_class="public",
+            data_class="C0",
         )
         db.execute(
             "INSERT INTO tender_documents VALUES (%s, %s, %s)",

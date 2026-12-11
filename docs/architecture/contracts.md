@@ -207,6 +207,25 @@ prompts, documents, credentials and mapping values do not belong in ordinary
 application logs. Controlled synthetic payload capture for evaluation is separate
 from production logging and has its own restricted retention.
 
+### Foundation implementation (TG-C10)
+
+Internal services can use `app.inference.InferenceGateway.invoke` after authorizing
+the organization and classifying the complete payload. The gateway takes the
+highest supplied label. An empty set or an unknown source defaults to `C2`, and
+any `C3` material blocks the call. An invalid label also blocks dispatch.
+
+`LOCAL_ONLY` can dispatch only to a configured local adapter. `HOSTED_PUBLIC_ONLY`
+can send `C0` through the configured approved public adapter when both the run and
+current policy allow it. Retries and repairs use local routes in this implementation.
+The gateway blocks `HOSTED_APPROVED_ROUTE` until route registration and required
+transformations are available. A provider failure returns `PROVIDER_FAILED`.
+
+The caller supplies a decision recorder that runs before any provider call. It
+receives the selected route, class, policies, and reason without payload contents.
+`backend/tests/test_inference.py` verifies blocked and permitted dispatch with mock
+providers. Provider adapters, automated classification, masking, and persistent
+audit storage remain later integration work.
+
 ## Contract acceptance and handoff
 
 | Check | Expected evidence / owner |

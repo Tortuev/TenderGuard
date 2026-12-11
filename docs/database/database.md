@@ -66,6 +66,11 @@ choice. `schema_migrations` is an infrastructure table and is omitted from the d
   immutable file metadata, content hash, privacy classification and object reference.
   Uploading a revision inserts a new version. File bytes are not stored in PostgreSQL.
   PDF and DOCX are the initial accepted metadata types; upload validation remains TG-R09.
+  Migration `0005` restricts `data_class` to `C0` through `C3` and defaults unclassified
+  versions to `C2`. Existing `public` and `private` labels both become `C2` because the
+  previous schema stored no evidence of public provenance. PostgreSQL rewrites the
+  table under an exclusive lock and preserves version IDs, references, row-level
+  security, and immutability.
 - **Company evidence:** a profile version stores a JSON object of company attributes.
   Evidence references an exact profile version and uploaded document version. A run
   references one specific company profile version, preserving that version's attributes.

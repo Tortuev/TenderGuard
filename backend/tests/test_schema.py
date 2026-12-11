@@ -42,7 +42,7 @@ def test_cross_organization_references_are_rejected(db, tenant_factory, relation
         "document": (
             "INSERT INTO document_versions (organization_id, document_id, version, filename, "
             "media_type, size_bytes, sha256, storage_key, data_class) "
-            "VALUES (%s, %s, 2, 'test.pdf', 'application/pdf', 1, %s, %s, 'public')",
+            "VALUES (%s, %s, 2, 'test.pdf', 'application/pdf', 1, %s, %s, 'C0')",
             (org, other.document, "b" * 64, f"{org}/new.pdf"),
         ),
         "profile": (
@@ -117,7 +117,7 @@ def test_source_chunk_must_belong_to_the_cited_document(db, tenant_factory):
         size_bytes=1,
         sha256="b" * 64,
         storage_key=f"{tenant.organization}/other.pdf",
-        data_class="public",
+        data_class="C0",
     )
     chunk = insert(
         db,
@@ -311,7 +311,8 @@ def test_new_versions_can_be_added_without_changing_existing_results(db, tenant_
     )
 
 
-def test_document_version_requires_valid_metadata(db, tenant_factory):
+@pytest.mark.parametrize("data_class", ["C0", "C1", "C2", "C3", None])
+def test_document_version_requires_valid_metadata(db, tenant_factory, data_class):
     tenant = tenant_factory()
     valid = dict(
         organization_id=tenant.organization,
@@ -322,8 +323,9 @@ def test_document_version_requires_valid_metadata(db, tenant_factory):
         size_bytes=1,
         sha256="b" * 64,
         storage_key=f"{tenant.organization}/new.pdf",
-        data_class="private",
     )
+    if data_class is not None:
+        valid["data_class"] = data_class
     for invalid in [
         {"sha256": "not-a-hash"},
         {"size_bytes": 0},
@@ -333,10 +335,15 @@ def test_document_version_requires_valid_metadata(db, tenant_factory):
         {"storage_key": f"{tenant.organization}/../escape.pdf"},
         {"media_type": "application/x-executable"},
         {"data_class": "unspecified"},
+        {"data_class": "public"},
+        {"data_class": "private"},
     ]:
         with pytest.raises(psycopg.errors.CheckViolation):
             insert(db, "document_versions", **(valid | invalid))
-    assert insert(db, "document_versions", **valid)
+    version_id = insert(db, "document_versions", **valid)
+    assert db.execute(
+        "SELECT data_class FROM document_versions WHERE id = %s", (version_id,)
+    ).fetchone() == (data_class or "C2",)
     with pytest.raises(psycopg.errors.UniqueViolation):
         insert(
             db, "document_versions", **(valid | {"storage_key": f"{tenant.organization}/dup.pdf"})
