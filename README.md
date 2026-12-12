@@ -94,7 +94,7 @@ The target is a modular application with a browser interface, API and a separate
 | Retrieval | PostgreSQL lexical search and pgvector; BGE-M3 compared with multilingual E5-base | Candidates and comparison protocol documented; search/vector additions pending. |
 | Parsing | pypdf and python-docx | Planned local text extraction; OCR optional. |
 | Execution | PostgreSQL-backed durable jobs and a separate worker | Job records exist; execution, sealing, retries and fencing pending. |
-| Inference | Provider adapters behind a policy-enforcing gateway | Designed; generator selection requires policy, resource and RU/KK checks. |
+| Inference | Provider adapters behind a policy-enforcing gateway | Foundation routing and mock-provider tests are implemented. Provider integration and RU/KK evaluation are pending. |
 | Operations | Docker Compose, Caddy, GitHub Actions | Local database Compose and database CI exist; application deployment pending. |
 
 The [technology comparison](docs/technology-comparison/ml-technologies.md) examines embedding, retrieval/persistence, analysis workflow and hosted/local generation decisions. Candidate properties do not establish TenderGuard performance.

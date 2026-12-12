@@ -1,12 +1,15 @@
 import hashlib
 import os
 from concurrent.futures import ThreadPoolExecutor
+from uuid import uuid4
 
 import psycopg
 import pytest
+from conftest import insert
 from psycopg import sql
 
 from app.db.migrate import MigrationError, load_migrations, migrate, migration_status
+from app.db.tenancy import organization_transaction
 
 
 def test_sources_have_contiguous_versions_and_stable_checksums(tmp_path):
@@ -71,6 +74,56 @@ def test_clean_setup_and_repeat_apply(connection):
         "auth_login_attempts",
         "auth_sessions",
     }
+
+
+@pytest.mark.database
+def test_document_classes_upgrade_existing_rows_without_weakening_isolation(connection, tmp_path):
+    migrations = load_migrations()
+    legacy = [migration for migration in migrations if migration.version < 5]
+    for migration in legacy:
+        (tmp_path / migration.filename).write_text(migration.sql, encoding="utf-8")
+    migrate(connection, tmp_path)
+
+    versions = []
+    for old_label in ("public", "private"):
+        organization_id = insert(connection, "organizations", name="Synthetic organization")
+        document_id = insert(
+            connection, "documents", organization_id=organization_id, title="Synthetic tender"
+        )
+        storage_key = f"{organization_id}/{uuid4()}.pdf"
+        version = insert(
+            connection,
+            "document_versions",
+            organization_id=organization_id,
+            document_id=document_id,
+            version=1,
+            filename="legacy.pdf",
+            media_type="application/pdf",
+            size_bytes=1,
+            sha256="a" * 64,
+            storage_key=storage_key,
+            data_class=old_label,
+        )
+        versions.append((version, organization_id, document_id, storage_key, "C2"))
+
+    applied = migrate(connection)
+    assert applied[0] == "0005_document_data_classes.sql"
+    assert migrate(connection) == []
+    rows = connection.execute(
+        "SELECT id, organization_id, document_id, storage_key, data_class FROM document_versions"
+    ).fetchall()
+    assert set(rows) == set(versions)
+    with pytest.raises(psycopg.errors.ObjectNotInPrerequisiteState):
+        connection.execute("UPDATE document_versions SET data_class = 'C0'")
+
+    try:
+        connection.execute("SET ROLE tenderguard_runtime")
+        assert connection.execute("SELECT id FROM document_versions").fetchall() == []
+        with organization_transaction(connection, versions[0][1]):
+            rows = connection.execute("SELECT id FROM document_versions").fetchall()
+            assert rows == [(versions[0][0],)]
+    finally:
+        connection.execute("RESET ROLE")
 
 
 @pytest.mark.database
